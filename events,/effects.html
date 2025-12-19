@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Effects & Accordion Example</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f9f9f9;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .header {
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .header:hover {
+      background-color: #0056b3;
+    }
+
+    .panel {
+      display: none;
+      background-color: white;
+      border: 1px solid #ddd;
+      border-top: none;
+      padding: 15px;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .container {
+      width: 500px;
+      margin: 0 auto;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+<h1>jQuery Effects & Accordion Example</h1>
+
+<div class="container">
+  <div class="header"> Section 1: Introduction</div>
+  <div class="panel">
+    <p>This section explains the basic idea of jQuery effects like show, hide, fade, and slide.</p>
+  </div>
+
+  <div class="header"> Section 2: Fade Effects</div>
+  <div class="panel">
+    <p>Fade effects include <b>.fadeIn()</b>, <b>.fadeOut()</b>, and <b>.fadeToggle()</b>. These make elements appear or disappear smoothly.</p>
+  </div>
+
+  <div class="header"> Section 3: Slide Effects</div>
+  <div class="panel">
+    <p>Slide effects are great for dropdowns and menus. Use <b>.slideUp()</b>, <b>.slideDown()</b>, and <b>.slideToggle()</b> for smooth movement.</p>
+  </div>
+
+  <div class="header"> Section 4: Animate Example</div>
+  <div class="panel">
+    <p>We can create custom animations using <b>.animate()</b>. Let’s move a box below!</p>
+    <div id="box" style="width:100px; height:100px; background-color:red; margin-top:10px;"></div>
+    <button id="animateBtn">Animate Box</button>
+  </div>
+
+  <div class="header"> Section 5: Summary</div>
+  <div class="panel">
+    <ul>
+      <li>Use <b>show(), hide(), toggle()</b> for visibility.</li>
+      <li>Use <b>fadeIn(), fadeOut()</b> for fading effects.</li>
+      <li>Use <b>slideToggle()</b> for dropdown menus.</li>
+      <li>Use <b>animate()</b> for custom animations.</li>
+      <li>Combine them using <b>chaining</b> for smoother effects.</li>
+    </ul>
+  </div>
+</div>
+
+
+<script>
+  
+  $(".header").click(function(){
+    $(this).next(".panel").slideToggle(500);     
+   $(".panel").not($(this).next()).slideUp(500); 
+  });
+
+  
+  $("#animateBtn").click(function(){
+    $("#box").animate({
+      width: "200px",
+      height: "200px",
+      opacity: 0.5,
+      marginLeft: "50px"
+    }, 1000)
+    .animate({
+      width: "100px",
+      height: "100px",
+      opacity: 1,
+      marginLeft: "0px"
+    }, 1000);
+  });
+</script>
+
+</body>
+</html>

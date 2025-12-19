@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery Form Validator</title>
+ 
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+   
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh; 
+      display: flex;
+       justify-content: center; 
+      align-items: center; 
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      margin: 0; 
+    } 
+
+   
+    #registerForm {
+      display: flex;
+      flex-direction: column; 
+      align-items: center;
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+   
+    h2 {
+      text-align: center;
+      color: #007BFF;
+      margin-bottom: 20px;
+    }
+
+   
+    input {
+      display: block;
+      margin-bottom: 12px;
+      padding: 10px;
+      width: 250px;
+      border-radius: 6px;
+      border: 1px solid gray;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: dodgerblue;
+    }
+
+   
+    #submitBtn {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    #submitBtn:hover {
+      background-color: #0056b3;
+    }
+
+  
+    #error {
+      color: red;
+      margin-top: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div>
+    <h2>Registration Form</h2>
+    <form id="registerForm">
+      <input type="text" id="username" placeholder="Enter Username">
+      <input type="email" id="email" placeholder="Enter Email">
+      <input type="password" id="password" placeholder="Enter Password">
+      <button id="submitBtn" type="submit">Register</button>
+    </form>
+    <p id="error"></p>
+  </div>
+
+ 
+  <script>
+ 
+    $("#submitBtn").click(function(event){
+      event.preventDefault(); 
+      $("#error").text(""); 
+
+      let name = $("#username").val().trim();
+      let email = $("#email").val().trim();
+      let pass = $("#password").val().trim();
+
+      if(name === "" || email === "" || pass === ""){
+        $("#error").text("Please fill all fields!");
+        return;
+      }
+
+      alert("✅ Registration Successful!");
+    });
+
+    
+    $("#username").keyup(function(){
+      let len = $(this).val().length;
+      if(len < 3){
+        $("#error").text("Username must be at least 3 characters!");
+      } else {
+        $("#error").text("");
+      }
+    });
+
+    $("#password").keypress(function(){
+      $("#error").text("Typing password...");
+    });
+
+   
+
+
+    $("#submitBtn").mouseenter(function(){
+      $(this).css("background-color", "#28a745"); 
+    }).mouseleave(function(){
+      $(this).css("background-color", "#007BFF"); 
+    });
+
+    
+    
+    $("input").focus(function(){
+      $(this).css("border", "2px solid green");
+    }).blur(function(){
+      $(this).css("border", "1px solid gray");
+    });
+
+    
+    // $("input").on("change", function(event){
+    //   console.log("Changed field:", event.target.id);
+    // });
+
+    
+    $(document).on("click", "#error", function(){
+      alert("You clicked on the error message!");
+    });
+  </script>
+
+</body>
+</html>

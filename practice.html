@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js" integrity="sha256-u0L8aA6Ev3bY2HI4y0CAyr9H8FRWgX4hZ9+K7C2nzdc=" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function(){
+        $("h1").text("hiiii");
+        $("div").html("<h2>hi</h2>");
+        $('input[type="text"]').val("jquery");
+        $("#hide").click(function(){
+            $("h1").hide(2000,alert("hidden it sucessfully"));//without call back function
+        }) ;
+        $("#show").click(function(){
+            $("h1").show(2000,function(){alert("showed it sucessfully");})//with call back function
+        }) ;
+        $("#fadeIn").click(function(){
+            $("h1").fadeIn();
+        });
+        $("#fadeOut").click(function(){
+            $("h1").fadeOut();
+        });
+         $("#slideup").click(function(){
+            $("h1").slideUp(1000);
+        });
+         $("#slidedown").click(function(){
+            $("h1").slideDown(1000);
+        });
+        $("#toggle").click(function(){
+            $("h1").slideToggle(1000);
+        });
+
+        $("#animate").click(function(){
+            $("h1").animate({"background-color":'red',"color":"yellow"},1000);
+        });
+        
+
+    });
+        </script>
+        </head>
+        <body>
+            <h1>Hello</h1>
+            <div></div>
+            <input type="text">
+            <button id="hide">hide</button>
+            <button id="show">show</button>
+            <button id="fadeIn">fadeIN</button>
+            <button id="fadeOut">FadeOut</button>
+            <button id="slideup">slideup</button>
+            <button id="slidedown">slidedown</button>
+            <button id="toggle">TOggle</button>
+            <button id="animate">animate</button>
+        </body>
+        </html>

@@ -1,0 +1,52 @@
+
+h1{
+    color:red;
+}
+div{
+    margin:auto;
+    justify-content: center;
+    justify-items: center;
+    
+}
+
+form{
+    border:2px solid #ffd500;
+    width:30%;
+   padding:30px;
+   justify-content: center;
+    align-items:center ;
+    background-color: rgb(73, 228, 161);
+    box-shadow:10px 10px rgb(167, 240, 168) ;
+    
+}
+input[type="text"],input[type="email"],input[type="number"],input[type="date"],input[type="radio"],
+input[type="checkbox"],input[type="file"]{
+    padding:3px;
+   
+    border:2px solid black;
+    
+}
+input[type="text"],input[type="email"],input[type="number"],input[type="date"],input[type="file"]{
+    width:100%;
+}
+input{
+    
+    background-color:whitesmoke;
+}
+input[type="submit"]{
+    color:blueviolet;
+    background-color: rgb(255, 255, 255);
+}
+input::placeholder{
+    color:black;
+}
+select{
+     border:2px solid black;
+    width:100%;
+    background-color: rgb(255, 255, 255);
+}
+label,p{
+    font-weight: bold;
+}
+
+

@@ -1,0 +1,88 @@
+<html>
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        
+    <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js" integrity="sha256-u0L8aA6Ev3bY2HI4y0CAyr9H8FRWgX4hZ9+K7C2nzdc=" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                $("body").fadeOut(1000,function(){
+                    $("body").toggleClass("dark-mode").fadeIn(2000);
+                       
+                });
+                if($("body").hasClass("dark-mode")){
+                    $("#btn").text("light mode");
+                    $("h1").text("Light Theme mode");
+                   alert("switched to light mode");
+                    
+                }
+                else{
+                    $("#btn").text("Dark Mode");
+                    $("h1").text("Dark Theme mode");
+                      alert("switched to dark mode");
+                    
+                }
+                
+            });
+            $("#show").click(function(){
+                    $("pre").slideDown(1500,function(){
+                        alert("click hide btn to hide");
+                    });
+                })
+                 $("#hide").click(function(){
+                    $("pre").slideUp(1500,function(){
+                        alert("click show btn to view");
+                    });
+                })
+        });
+    </script>
+    <style>
+        h2{
+            color:black;
+        }
+        pre{
+            border:2px solid aqua;
+            padding:10px;
+           margin-left:175px;
+           margin-right:100px;
+           background-color:rgb(0, 255, 51);
+        }
+        
+        body{
+            padding-top:150px;
+            background-color:white;
+           
+        }
+        .dark-mode{
+            background-color:#121212;
+            color:rgb(209, 155, 17);
+        }
+        #btn{
+            padding:10px 20px;
+            background-color:aqua;;
+            color:red;
+            border:2px solid green;
+            border-radius:5px;
+        }
+        #btn:hover,#hide:hover,#show:hover{
+            background-color:yellow;;
+        }
+    </style>
+    </head>
+    <body align="center">
+        <h1>Light Theme Mode </h1>
+        <button id="btn">Dark  Mode</button>
+       <pre> <p><h2>What is jQuery?</h2>
+
+
+ The purpose of jQuery is to make it much easier to use JavaScript on your website.
+
+    jQuery takes a lot of common tasks that require many lines of JavaScript
+
+ code to accomplish, and wraps them into methods that you can call with a single line of code.
+
+jQuery also simplifies a lot of the complicated things from JavaScript, like AJAX calls and DOM manipulation.</p></pre><br><br> 
+      <button id="show">Show</button>  
+       <button id="hide">Hide</button>  
+    </body>
+</html>

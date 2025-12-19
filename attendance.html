@@ -1,0 +1,50 @@
+<html>
+    <head>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        
+    <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js" integrity="sha256-u0L8aA6Ev3bY2HI4y0CAyr9H8FRWgX4hZ9+K7C2nzdc=" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function(){
+            $("#btn").click(function(){
+                $("body").fadeOut(1000,function(){
+                    $("body").toggleClass("dark-mode").fadeIn(2000);
+                });
+                if($("body").hasClass("dark-mode")){
+                    $("btn").text("light mode");
+                    
+                }
+                else{
+                    $("#btn").text("Dark Mode");
+                    $("h1").text("Dark Theme mode");
+                }
+            });
+        });
+    </script>
+    <style>
+        body{
+            padding-top:200px;
+            background-color:white;
+           
+        }
+        .dark-mode{
+            background-color:#121212;
+            color:white;
+        }
+        #btn{
+            padding:10px 20px;
+            background-color:aqua;;
+            color:red;
+            border:2px solid green;
+            border-radius:5px;
+        }
+        #btn:hover{
+            background-color:yellow;;
+        }
+    </style>
+    </head>
+    <body align="center">
+        <h1>Light Theme Mode </h1>
+        <button id="btn">Dark  Mode</button>
+        
+    </body>
+</html>

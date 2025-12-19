@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Highlight Table Rows by Marks</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: #f7f7f7;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 60%;
+      margin: 20px auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      background-color: white;
+    }
+
+    th, td {
+      border: 1px solid #999;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #eee;
+    }
+
+    .green { background-color: #7CFC00; }  
+    .red { background-color: #FF6347; }     
+    .blue { background-color: #87CEFA; }   
+    .violet { background-color: #EE82EE; }  
+    .orange { background-color: #FFD580; } 
+    .darkred { background-color: #FF3333; color: white; } 
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #007BFF;
+      border: none;
+      color: white;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2> Student Marks Table</h2>
+
+  <table id="studentTable">
+    <tr><th>Name</th><th>Marks</th></tr>
+    <tr><td>Monika</td><td>95</td></tr>
+    <tr><td>Varshu</td><td>45</td></tr>
+    <tr><td>Sri</td><td>82</td></tr>
+    <tr><td>Priya</td><td>74</td></tr>
+    <tr><td>Arun</td><td>65</td></tr>
+    <tr><td>Teja</td><td>55</td></tr>
+    <tr><td>Priyanka</td><td>78</td></tr>
+    <tr><td>Kiran</td><td>40</td></tr>
+    <tr><td>Krishna</td><td>100</td></tr>
+    
+  </table>
+
+  <button id="highlightBtn">Highlight Students</button>
+
+  <script>
+    $(document).ready(function() {
+      $("#highlightBtn").click(function() {
+        $("#studentTable tr").each(function(index) {
+         
+          if (index === 0) return;
+
+          let marks = parseInt($(this).children("td").eq(1).text());
+          $(this).removeClass("green red blue violet orange darkred"); 
+
+          if (marks >= 90) {
+            $(this).addClass("green");
+          } else if (marks >= 80) {
+            $(this).addClass("red");
+          } else if (marks >= 70) {
+            $(this).addClass("blue");
+          } else if (marks >= 60) {
+            $(this).addClass("violet");
+          } else if (marks >= 50) {
+            $(this).addClass("orange");
+          } else {
+            $(this).addClass("darkred");
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

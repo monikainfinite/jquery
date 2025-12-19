@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Gallery - jQuery Project</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background-color: #f8f9fa;
+    }
+
+    h2 {
+      margin-top: 20px;
+      color: #333;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      gap: 20px;
+    }
+
+    .img-box {
+      width: 180px;
+      height: 120px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 5px gray;
+      cursor: pointer;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #controls {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 8px 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin: 0 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2> My Interactive Gallery </h2>
+
+  <div class="gallery">
+    <div class="img-box"><img src="https://picsum.photos/id/1011/200/120" alt="img1"></div>
+    <div class="img-box"><img src="https://picsum.photos/id/1025/200/120" alt="img2"></div>
+    <div class="img-box"><img src="https://picsum.photos/id/1042/200/120" alt="img3"></div>
+    <div class="img-box"><img src="https://picsum.photos/id/1043/200/120" alt="img4"></div>
+  </div>
+
+  <div id="controls">
+    <button id="hide">Hide All</button>
+    <button id="show">Show All</button>
+    <button id="toggle">Toggle</button>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+
+    
+      $("#hide").click(function(){
+        $(".img-box").fadeOut(1000);  
+      });
+
+   
+      $("#show").click(function(){
+        $(".img-box").fadeIn(1000);  // fade effect
+      });
+
+      // Toggle visibility
+      $("#toggle").click(function(){
+        $(".img-box").slideToggle(800);  // slide effect
+      });
+
+      
+      $(".img-box").mouseenter(function(){
+        $(this).css("transform", "scale(1.1)").css("transition", "0.3s");
+      });
+
+      $(".img-box").mouseleave(function(){
+        $(this).css("transform", "scale(1)");
+      });
+
+
+      $(".img-box").click(function(){
+        $(".img-box").css("border", "none");  
+        $(this).css("border", "3px solid green"); 
+      });
+
+    });
+  </script>
+</body>
+</html>

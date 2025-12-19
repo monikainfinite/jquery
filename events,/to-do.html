@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+  body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #fff;
+      width: 450px;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    #taskInput {
+      width: 65%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #addBtn {
+      padding: 8px 12px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+
+    #addBtn:hover {
+      background-color: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f1f1;
+    }
+
+   
+   
+
+    .delete {
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .delete:hover {
+      background-color: darkred;
+    }
+
+    .center {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>To-do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button id="addBtn">Add Task</button>
+    <table id="taskTable">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th class="center">Status</th>
+          <th class="center">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+    <script>
+          $(document).ready(function() {
+        $("#addBtn").click(function(){
+            const task=$("#taskInput").val();
+            if(task.trim()!==""){
+              $("#taskTable tbody").append(`
+            <tr>
+              <td>${task}</td>
+              <td class="center"><button class='markDone'>✅</button></td>
+              <td class="center"><button class='delete'>❌</button></td>
+            </tr>
+          `);
+            $("#taskInput").val("");
+            }
+
+        });
+      //    $(document).on("click", ".markDone", function() {
+      //   $(this).closest("tr").toggleClass("done");
+      // });
+        $(document).on("click", ".delete", function() {
+        $(this).closest("tr").remove();
+      });
+          });
+    </script>
+   
+</body>
+</html>
